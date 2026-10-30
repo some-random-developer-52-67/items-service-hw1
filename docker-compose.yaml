@@ -82,3 +82,16 @@ services:
         condition: service_healthy
       grafana:
         condition: service_healthy
+
+  load-generator:
+    <<: *python-job
+    command: ["python", "-u", "scripts/generate_load.py"]
+    environment:
+      APP_URLS: http://app-1:8080,http://app-2:8080
+    depends_on:
+      app-1:
+        condition: service_healthy
+      app-2:
+        condition: service_healthy
+      dashboard-generator:
+        condition: service_completed_successfully
