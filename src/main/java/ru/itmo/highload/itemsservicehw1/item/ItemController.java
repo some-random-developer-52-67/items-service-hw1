@@ -37,4 +37,5 @@ public class ItemController {
     public Item update(@PathVariable long id, @Valid @RequestBody ItemRequest request) {
         return repository.update(id, request).orElseThrow(() -> new ItemNotFoundException(id));
     }
+
 }

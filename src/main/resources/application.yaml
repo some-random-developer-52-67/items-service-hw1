@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: items-service-hw1
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: prometheus
+      path-mapping:
+        prometheus: metrics
+  metrics:
+    tags:
+      pod_id: ${POD_ID:local}
+      datacenter: ${DATACENTER:local}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
